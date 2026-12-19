@@ -1,0 +1,332 @@
+{
+  "openapi": "3.1.0",
+  "info": {
+    "title": "ComfyStream flux-image",
+    "version": "e7b7dc27f91deacad38e78976d1f2b499d76a294",
+    "description": "POST to the runner URL from discovery plus /v1/images/generations, with model set to black-forest-labs/FLUX.2-klein-4B. Implements openai.images.v1."
+  },
+  "paths": {
+    "/v1/images/generations": {
+      "post": {
+        "operationId": "flux-image",
+        "description": "Generate or edit an image",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "prompt": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 10000
+                  },
+                  "seed": {
+                    "type": "integer",
+                    "minimum": 0,
+                    "maximum": 2147483647,
+                    "default": 0
+                  },
+                  "width": {
+                    "type": "integer",
+                    "minimum": 256,
+                    "maximum": 1536,
+                    "default": 1024
+                  },
+                  "height": {
+                    "type": "integer",
+                    "minimum": 256,
+                    "maximum": 1536,
+                    "default": 1024
+                  },
+                  "model": {
+                    "type": "string",
+                    "const": "black-forest-labs/FLUX.2-klein-4B"
+                  },
+                  "size": {
+                    "type": "string",
+                    "enum": [
+                      "256x256",
+                      "256x512",
+                      "256x768",
+                      "256x1024",
+                      "256x1280",
+                      "256x1536",
+                      "512x256",
+                      "512x512",
+                      "512x768",
+                      "512x1024",
+                      "512x1280",
+                      "512x1536",
+                      "768x256",
+                      "768x512",
+                      "768x768",
+                      "768x1024",
+                      "768x1280",
+                      "768x1536",
+                      "1024x256",
+                      "1024x512",
+                      "1024x768",
+                      "1024x1024",
+                      "1024x1280",
+                      "1024x1536",
+                      "1280x256",
+                      "1280x512",
+                      "1280x768",
+                      "1280x1024",
+                      "1280x1280",
+                      "1280x1536",
+                      "1536x256",
+                      "1536x512",
+                      "1536x768",
+                      "1536x1024",
+                      "1536x1280",
+                      "1536x1536"
+                    ],
+                    "description": "Instead of `width` and `height`, which take any size in their limits."
+                  },
+                  "n": {
+                    "type": "integer",
+                    "const": 1
+                  },
+                  "response_format": {
+                    "type": "string",
+                    "const": "b64_json"
+                  }
+                },
+                "required": [
+                  "prompt",
+                  "model"
+                ],
+                "additionalProperties": false
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Completed model response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "created": {
+                      "type": "integer"
+                    },
+                    "model": {
+                      "type": "string"
+                    },
+                    "data": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "b64_json": {
+                            "type": "string",
+                            "contentEncoding": "base64"
+                          },
+                          "media_type": {
+                            "type": "string"
+                          }
+                        },
+                        "required": [
+                          "b64_json"
+                        ]
+                      }
+                    }
+                  },
+                  "required": [
+                    "created",
+                    "data"
+                  ]
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Request, capacity or execution failure",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "error": {
+                      "type": "object",
+                      "properties": {
+                        "type": {
+                          "type": "string"
+                        },
+                        "message": {
+                          "type": "string"
+                        }
+                      },
+                      "required": [
+                        "type",
+                        "message"
+                      ]
+                    }
+                  },
+                  "required": [
+                    "error"
+                  ]
+                }
+              }
+            }
+          },
+          "413": {
+            "description": "Request, capacity or execution failure",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "error": {
+                      "type": "object",
+                      "properties": {
+                        "type": {
+                          "type": "string"
+                        },
+                        "message": {
+                          "type": "string"
+                        }
+                      },
+                      "required": [
+                        "type",
+                        "message"
+                      ]
+                    }
+                  },
+                  "required": [
+                    "error"
+                  ]
+                }
+              }
+            }
+          },
+          "415": {
+            "description": "Request, capacity or execution failure",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "error": {
+                      "type": "object",
+                      "properties": {
+                        "type": {
+                          "type": "string"
+                        },
+                        "message": {
+                          "type": "string"
+                        }
+                      },
+                      "required": [
+                        "type",
+                        "message"
+                      ]
+                    }
+                  },
+                  "required": [
+                    "error"
+                  ]
+                }
+              }
+            }
+          },
+          "502": {
+            "description": "Request, capacity or execution failure",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "error": {
+                      "type": "object",
+                      "properties": {
+                        "type": {
+                          "type": "string"
+                        },
+                        "message": {
+                          "type": "string"
+                        }
+                      },
+                      "required": [
+                        "type",
+                        "message"
+                      ]
+                    }
+                  },
+                  "required": [
+                    "error"
+                  ]
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "Request, capacity or execution failure",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "error": {
+                      "type": "object",
+                      "properties": {
+                        "type": {
+                          "type": "string"
+                        },
+                        "message": {
+                          "type": "string"
+                        }
+                      },
+                      "required": [
+                        "type",
+                        "message"
+                      ]
+                    }
+                  },
+                  "required": [
+                    "error"
+                  ]
+                }
+              }
+            }
+          },
+          "504": {
+            "description": "Request, capacity or execution failure",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "error": {
+                      "type": "object",
+                      "properties": {
+                        "type": {
+                          "type": "string"
+                        },
+                        "message": {
+                          "type": "string"
+                        }
+                      },
+                      "required": [
+                        "type",
+                        "message"
+                      ]
+                    }
+                  },
+                  "required": [
+                    "error"
+                  ]
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}
